@@ -79,10 +79,14 @@
     font-weight: bold;
     font-size: 1.15em;
     max-height: 65px;
+    justify-content: space-between;
 }
 
 .playlists-item p {
     margin-top: 0;
+    width: 80%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .playlists-item img {
@@ -90,6 +94,20 @@
     height: 65px;
     border-radius: 5px;
     padding-right: 16px;
+}
+
+.playlists-item:hover {
+    box-shadow: 10px 10px 20px 5px rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+}
+
+.playlists-item:hover .play-container {
+    display: flex;
+}
+
+.play-icon-btn {
+    width: 30px;
+    color: var(--color-primary);
 }
 
 @media screen and (max-width: 600px) {
@@ -106,6 +124,10 @@
 
     .home-blank-space {
         height: 70px;
+    }
+
+    .play-container {
+        display: flex;
     }
 
 }
