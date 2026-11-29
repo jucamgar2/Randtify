@@ -64,7 +64,7 @@ const Recommendations = () => {
                 {recommendations.length > 0 && recommendations.map((track) => (
                     <div key={track.id} className='top-item song' onClick={() => {reproduceSong(track.id)}}>
                         <img src={track.album.images[0].url} alt={track.name}/>
-                        <p>
+                        <p title={`${track.name} - ${track.artists.map(artist => artist.name).join(", ")}`}>
                             {track.name} - {track.artists.map(artist => artist.name).join(", ")}
                         </p>
                         <div className="play-container">

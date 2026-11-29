@@ -31,7 +31,7 @@ const TopTracks = () => {
                 {topTracks && topTracks.items.map((topTrack) => (
                     <div className='top-item song' onClick={() => {reproduceSong(topTrack.id)}}>
                         <img src={topTrack.album.images[0].url} alt={topTrack.name}/>
-                        <p>
+                        <p title={`${topTrack.name} - ${topTrack.artists.map(artist => artist.name).join(", ")}`}>
                             {topTrack.name} - {topTrack.artists.map(artist => artist.name).join(", ")}
                         </p>
                         <div className="play-container">
