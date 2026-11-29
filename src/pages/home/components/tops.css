@@ -126,4 +126,8 @@
         height: 70px;
     }
 
+    .play-container {
+        display: flex;
+    }
+
 }
