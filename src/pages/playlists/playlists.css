@@ -31,6 +31,7 @@
     width: 80%;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: white;
 }
 
 .all-playlists-item img {
