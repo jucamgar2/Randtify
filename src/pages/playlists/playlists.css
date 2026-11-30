@@ -46,6 +46,34 @@
     border-radius: 5px;
 }
 
-.all-playlists-item:hover .play-container {
+.playlist-play-container {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+}
+
+.play-playlist-icon-btn {
+    width: 25px;
+    color: white;
+}
+
+.all-playlists-item:hover .playlist-play-container {
     display: flex;
+}
+
+
+
+@media screen and (max-width: 600px) {
+    .all-playlists-item:hover .playlist-play-container {
+        display: none;
+    }
+
+    .playlists-blank-space {
+        height: 75px;
+    }
+
+    .playlists {
+        width: 90vw;
+    }
 }
