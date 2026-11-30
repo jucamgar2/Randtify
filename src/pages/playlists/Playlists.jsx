@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { PlayIcon } from "@heroicons/react/16/solid";
 import './playlists.css';
+import { randomReproduction } from "../../common/PalylistsRandomReproduction";
 
 
 const Playlists = () => {
@@ -37,13 +38,13 @@ const Playlists = () => {
             <div className="all-playlists-items">
                 {playlists.length === 0 && <h1>Cargando...</h1>}
                 {playlists.length > 0 && playlists.map((playlist) => (
-                    <div className="all-playlists-item">
+                    <div key={playlist.id} className="all-playlists-item">
                         <img src={playlist.images[0].url} alt={playlist.name}/>
                         <p>
                             {playlist.name}
                         </p>
-                        <div className="play-container">
-                            <PlayIcon className="play-icon-btn" />
+                        <div className="playlist-play-container" onClick={() => {randomReproduction(playlist.id, authToken)}}>
+                            <PlayIcon className="play-playlist-icon-btn" />
                         </div>
                     </div>
                 ))
@@ -51,7 +52,9 @@ const Playlists = () => {
                 }
             </div>
         </div>
-        
+        <div className="playlists-blank-space">
+
+            </div>
     </div>
 }
 
