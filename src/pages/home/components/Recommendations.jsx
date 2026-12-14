@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './tops.css';
 import SongReproductor, { reproduceSong } from '../../../components/SongReproductor';
-
+import AddToQueue, { addToQueue } from '../../../components/AddToQueue';
 
 const Recommendations = () => {
     const authToken = localStorage.getItem('access_token');
@@ -62,12 +62,15 @@ const Recommendations = () => {
         <div className='top-container'>
             <div className="top-items">
                 {recommendations.length > 0 && recommendations.map((track) => (
-                    <div key={track.id} className='top-item song' onClick={() => {reproduceSong(track.id)}}>
+                    <div key={track.id} className='top-item song'>
                         <img src={track.album.images[0].url} alt={track.name}/>
                         <p title={`${track.name} - ${track.artists.map(artist => artist.name).join(", ")}`}>
                             {track.name} - {track.artists.map(artist => artist.name).join(", ")}
                         </p>
-                        <div className="play-container">
+                        <div className="play-container" onClick={() => {addToQueue(track.id)}}>
+                            <AddToQueue />
+                        </div>
+                        <div className="play-container" onClick={() => {reproduceSong(track.id)}}>
                             <SongReproductor className="play-btn"/>
                         </div>
                         
