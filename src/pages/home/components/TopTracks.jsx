@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './tops.css';
 import SongReproductor from '../../../components/SongReproductor';
 import { reproduceSong } from '../../../components/SongReproductor';
+import AddToQueue, { addToQueue } from '../../../components/AddToQueue';
 
 const TopTracks = () => {
     const [topTracks, setTopTracks] = useState(undefined);
@@ -29,12 +30,15 @@ const TopTracks = () => {
         <div className='top-container secondary'>
             <div className="top-items">
                 {topTracks && topTracks.items.map((topTrack) => (
-                    <div className='top-item song' onClick={() => {reproduceSong(topTrack.id)}}>
+                    <div className='top-item song' >
                         <img src={topTrack.album.images[0].url} alt={topTrack.name}/>
                         <p title={`${topTrack.name} - ${topTrack.artists.map(artist => artist.name).join(", ")}`}>
                             {topTrack.name} - {topTrack.artists.map(artist => artist.name).join(", ")}
                         </p>
-                        <div className="play-container">
+                        <div className="play-container" onClick={() => {addToQueue(topTrack.id)}}>
+                            <AddToQueue />
+                        </div>
+                        <div className="play-container" onClick={() => {reproduceSong(topTrack.id)}}>
                             <SongReproductor className="play-btn"/>
                         </div>
                     </div>
