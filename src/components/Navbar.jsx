@@ -26,6 +26,7 @@ const Navbar = () => {
             setUserName(data.display_name);
             setUserImage(data.images[0].url);
             setSpotifyUrl(data.external_urls.spotify);
+            localStorage.setItem("user", data.display_name);
         };
         if(authToken) getCurrentUserInfo();
     }, [authToken])
