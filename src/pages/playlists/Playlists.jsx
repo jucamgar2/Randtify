@@ -1,36 +1,28 @@
-import { useEffect, useState } from "react";
 import { PlayIcon } from "@heroicons/react/16/solid";
 import './playlists.css';
 import { randomReproduction } from "../../common/PalylistsRandomReproduction";
+import { useAllPlaylists } from "../../common/UseGetPlaylists";
 
 
 const Playlists = () => {
     const authToken = localStorage.getItem('access_token');
-    const [playlists, setPlaylists] = useState([]);
+    
+    const userId = localStorage.getItem("user");
 
-    useEffect(() => {
-        const getAllUserPlaylists = async () => {
-            const userPlaylists = [];
-            let next = 'https://api.spotify.com/v1/me/playlists?limit=50';
-            while(next != null) {
-                const playlists = await fetch(
-                    next,
-                    {
-                        method: "GET",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded",
-                            "Authorization": `Bearer ${authToken}`
-                        }
-                    }
-                );
-                const items = await playlists.json();
-                userPlaylists.push(...items.items);
-                next = items.next;
-            }
-            setPlaylists(userPlaylists);
-        }
-        if(authToken) getAllUserPlaylists();
-    }, [authToken]);
+    const {
+        data: playlists,
+        isLoading,
+        isError,
+        error
+    } = useAllPlaylists(
+        authToken,
+        userId,
+        "https://api.spotify.com/v1/me/playlists?limit=50"
+    )
+
+    if (isLoading) return <p>Cargando...</p>;
+
+    if (isError) return <p>{error.message}</p>;
     
     return <div className="playlists">
         <h1>Tus playlists</h1>

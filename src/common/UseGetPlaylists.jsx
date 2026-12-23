@@ -43,12 +43,12 @@ export function usePlaylists(authToken, userId, next) {
     })
 }
 
-export function useAllPlaylists(authToken, userId) {
+export function useAllPlaylists(authToken, userId, next) {
     return useQuery({
         queryKey: ["allPlaylists", userId],
         queryFn: () => getAllPlaylists(
             authToken,
-            "https://api.spotify.com/v1/me/playlists?limit=50"
+            next
         ),
         enabled: !!authToken && !!userId,
         staleTime: ONE_DAY,
