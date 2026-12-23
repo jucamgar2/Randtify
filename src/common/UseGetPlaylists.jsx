@@ -21,6 +21,19 @@ const getPlaylists = async (authToken, next) => {
     return response.json();
 }
 
+
+const getAllPlaylists = async (authToken, initialUrl) => {
+    let next = initialUrl;
+    let allPlaylists = [];
+    while (next) {
+        const data = await getPlaylists(authToken, next);
+        allPlaylists = [...allPlaylists, ...data.items];
+        next = data.next;
+    }
+    return allPlaylists;
+};
+
+
 export function usePlaylists(authToken, userId, next) {
     return useQuery({
         queryKey: ["playlists", userId, next],
@@ -28,4 +41,16 @@ export function usePlaylists(authToken, userId, next) {
         enabled: !!authToken && !!userId && !!next,
         staleTime: ONE_DAY,
     })
+}
+
+export function useAllPlaylists(authToken, userId) {
+    return useQuery({
+        queryKey: ["allPlaylists", userId],
+        queryFn: () => getAllPlaylists(
+            authToken,
+            "https://api.spotify.com/v1/me/playlists?limit=50"
+        ),
+        enabled: !!authToken && !!userId,
+        staleTime: ONE_DAY,
+    });
 }
